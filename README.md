@@ -1,10 +1,12 @@
 # X Article Publisher (`x-article-publisher`)
 
-Automated publishing & drafting toolkit for **X Articles (推特/X 长文)** — supporting `.docx` Word documents, Markdown, `5:2` lossless cover-banner adaptation, rich HTML formatting (H2 headings, inline bold, clickable links), multi-image & native `.mp4` video (`AmplifyVideo`) insertion, draft verification, and optional one-click live publishing.
+**X Articles（推特 / X 长文）自动排版与发布工具** —— 支持 `.docx` Word 文档与 Markdown 解析、`5:2` 封面横幅智能防裁切适配、富文本排版（二级标题 `H2`、行内加粗、超链接）、多张内嵌插图与原生 `.mp4` 视频（`AmplifyVideo`）零错位上传、自动草稿保存核验，以及可选的一键正式发布。
 
-Ships as **both**:
-1. **Standalone Python CLI (`x_article_publisher.py`)** — runs on Windows, macOS, and Linux via Playwright + Chrome CDP (connects to your already-logged-in Chrome browser, no API key or cookie hacking required).
-2. **Cross-Agent Skill (`skills/x-publisher/`)** — ready to install into **Antigravity**, **Codex**, **Claude Code**, and any agent supporting `~/.agents/skills/`.
+本项目同时提供**两种使用形态**：
+1. **独立 Python CLI（`x_article_publisher.py`）**：基于 Playwright + Chrome CDP，支持 Windows / macOS / Linux，直接复用本机已登录 X 的 Chrome 会话，无需 X API Key 或手动导出 Cookie。
+2. **跨 Agent Skill（`skills/x-publisher/`）**：开箱即用，支持一键挂载到 **Antigravity**、**Codex**、**Claude Code** 及其他兼容 `~/.agents/skills/` 的 AI Agent。
+
+> **English Summary**: Automated publishing & drafting toolkit for **X Articles** — supporting `.docx` & Markdown parsing, lossless `5:2` cover adaptation, rich HTML formatting (H2/bold/links), multi-image & native `.mp4` (`AmplifyVideo`) insertion, draft verification, and optional one-click live publishing via Chrome CDP (both standalone Python CLI and cross-agent Skill).
 
 ---
 
