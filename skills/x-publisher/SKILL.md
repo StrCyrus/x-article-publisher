@@ -26,6 +26,8 @@ End-to-end runbook for editing and publishing **X Articles (`https://x.com/compo
 3. **Draft-Only vs. Auto-Publish Gate**:
    - **Draft Mode (DEFAULT — when user says "等我发布 / 先编辑好 / 存草稿" or does not explicitly request live publishing)**: Complete 100% of formatting, image uploads, and structural verification, confirm `草稿 · 刚刚最后保存`, scroll to the top, and **DO NOT click `发布` / `Publish`**.
    - **Auto-Publish Mode (ONLY when user explicitly says "直接帮我发布 / 自动发布出去")**: Run the full verification checklist first (`pendingBlobs === 0`, exact block count, cover applied). Only after passing every check, click `发布` (`Publish`), confirm any confirmation dialog, and report the live URL.
+4. **Mandatory Cover Visual Diversity Gate (`封面强制防撞风`)**:
+   - Whenever designing or commissioning a new X Article cover (`5:2`), you **MUST** obey **Section 2.5 (Mandatory Cover Design & Style-Rotation SOP)** below: inspect the most recent 2–3 covers first, **NEVER** repeat the same background tone or dark-navy rounded-card template on consecutive articles, and tailor the visual archetype specifically to the article's subject matter.
 
 ---
 
@@ -42,9 +44,43 @@ Identify where the article text, cover banner, and inline figures come from befo
 - **Local MP4 / MOV Videos**:
   Any local finished video (e.g., `./demo.mp4`) can be natively embedded inside an X Article as an X `AmplifyVideo` block using `[set_clipboard_media.ps1](./scripts/set_clipboard_media.ps1)` (`SetFileDropList`) + `Control+V`. For "how I made this video" breakdown articles, the highest-retention placement is right after the opening hook (before Section `01`) with a concise caption line beneath it, unless the user specifies another section.
 - **No cover provided + user requests cover design**:
-  Invoke the `image-generator` subagent (16:9 wide framing with all titles/focal elements kept inside the central `5:2` horizontal band), then run `prepare_x_article.py` to seamlessly extend it to exact `5:2` (`2.5:1`).
+  Follow **Section 2.5 (Mandatory Cover Design & Style-Rotation SOP)** first to select a topic-specific, non-repeating visual archetype (NEVER default to dark-navy UI cards), design natively at `5:2` (or `16:9` wide framing with all titles/focal elements kept inside the central `5:2` band), then run `prepare_x_article.py` if ratio adaptation is needed.
 - **Missing inline figures from a published WeChat Official Account (`公众号`) article**:
   If `mp.weixin.qq.com` is open in Chrome, extract uncompressed `/0?wx_fmt=png` originals and paragraph positions read-only using Snippet 4 in `[browser-snippets.md](./references/browser-snippets.md)`. If the WeChat version has extra paragraphs compared to the `.docx`, confirm with the user before adding text.
+
+---
+
+## 2.5 Mandatory Cover Design & Style-Rotation SOP (`封面防撞风与主题定制硬规则`)
+
+To prevent an author's X Articles timeline from looking repetitive or template-generated, **every newly designed X Article cover MUST pass all 4 rules below**:
+
+### Rule 1: Pre-Design Anti-Monotony Audit (`设计前必查最近 2–3 篇封面`)
+1. Before choosing colors or layout, inspect the **most recent 2–3 archived covers** in the workspace (e.g., `X文章封面_*.png` sorted by modified time) and note their `(base tone, layout structure, visual medium)`.
+2. **Hard Ban on Consecutive Template Repeats**:
+   - **NEVER** repeat the same base palette (especially the default dark-navy `#0B132B`–`#15253B` + white/orange headline + dark rounded glass-card layout) on two consecutive articles unless the user explicitly asks for a series style.
+   - **Light/Dark Alternation**: Alternate naturally across **Light / Ceramic White / Warm Paper** and **Editorial Color / Photographic / Dark** bases so consecutive posts visually contrast on the X timeline.
+
+### Rule 2: Topic-to-Visual-Archetype Mapping (`按文章主题强制匹配视觉风格`)
+Choose the visual archetype from the article's actual subject matter and embed **subject-native visual elements** (never paste generic rounded UI cards onto unrelated topics):
+
+| Article Topic / Genre | Visual Archetype (`视觉方向`) | Signature Palette & Topic Elements |
+| --- | --- | --- |
+| **Apple / iOS / Mobile / Consumer Productivity** | **Apple Ceramic Silver-White Minimal (`苹果银白极简风`)** | `#F5F5F7` silver-white canvas, charcoal display type, Apple Blue `#0071E3` accent, realistic Safari/iPhone/Mac hardware silhouettes or crisp hardware boundary |
+| **Science / Controlled Tests / Nature / Papers** | **Archival Field-Guide & Print Editorial (`博物杂志印刷风`)** | Warm archival paper `#FAF6EE`, ink-black editorial serif/grotesque headline, specimen ruler/ticks, authentic photography or clean print schematic (zero neon glow) |
+| **Pitfall Reviews / Checklists / Playbooks / Comparisons** | **Swiss Poster & High-Contrast Split (`瑞士高对比海报风`)** | Pure white `#FFFFFF` or light concrete `#EFECE6`, heavy black grotesque type, single punchy accent (vermilion `#E53935` / highlighter yellow `#FFE600`), tilted real screenshots or stark two-column split |
+| **Opinion Essays / Industry Trends / People / Macro** | **Magazine Cover (`《连线》/《经济学人》杂志封面风`)** | Saturated editorial color block or full-bleed conceptual artwork / documentary photography, bold magazine typography, generous whitespace, **zero UI cards** |
+| **AI Models / Systems / Engineering / Open-Source** | **Architectural Blueprint or Monochrome Film (`工程蓝图 / 胶片暗调风`)** | Pale drafting-paper blueprint with hairline technical diagrams OR stark monochrome cinema dark with clean geometric schematic (never generic rounded stat cards) |
+| **Video / Creative / Art / Generative Media** | **Full-Bleed Cinematic Frame (`电影剧照全幅风`)** | Hero keyframe / real artwork occupying `70%+` of the `5:2` canvas, minimal film-poster typography placed cleanly in open negative space |
+
+### Rule 3: `5:2` Anti-Slop Composition Gates (`防模板构图硬门槛`)
+- **Native `5:2` Canvas**: Master cover at `2500×1000` (`2000×800` WebP/PNG upload); keep focal visual and core headline cleanly readable at mobile feed width (`390px`).
+- **Concrete Topic Anchor Required**: Every cover must showcase a concrete visual element belonging uniquely to that article (real product/hardware frame, authentic photo/screenshot, conceptual illustration, or video still) — never floating text on an empty gradient.
+- **Zero Generic Slop**: Do NOT add decorative eyebrow pill chips, fake macOS 3-dot traffic lights on non-browser panels, overcrowded 3+ glassmorphism info boxes, or awkward 1-character orphan line wraps.
+
+### Rule 4: Dual-Theme Visual Verification (`明暗双背景目视核验`)
+- Visually inspect `cover_5x2.png` with `read_file` before upload.
+- Ensure clear boundary separation on **both** X Light (`#FFFFFF`) and X Lights-Out Dark (`#000000`) timelines (light-base covers carry a crisp subtle `1–2px` border so they never melt into `#FFFFFF`; dark-base covers carry a crisp subtle border so they never melt into `#000000`).
+- When syncing an existing WeChat (`2.35:1`) cover whose style clashes or repeats the immediately prior X article, either flag the repetition and propose a fresh topic-matched cover, or extend cleanly (`--cover-mode auto`) if the user explicitly wants exact cross-platform visual parity.
 
 ---
 
