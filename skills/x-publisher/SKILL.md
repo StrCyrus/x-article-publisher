@@ -72,6 +72,14 @@ Choose the visual archetype from the article's actual subject matter and embed *
 | **AI Models / Systems / Engineering / Open-Source** | **Architectural Blueprint or Monochrome Film (`工程蓝图 / 胶片暗调风`)** | Pale drafting-paper blueprint with hairline technical diagrams OR stark monochrome cinema dark with clean geometric schematic (never generic rounded stat cards) |
 | **Video / Creative / Art / Generative Media** | **Full-Bleed Cinematic Frame (`电影剧照全幅风`)** | Hero keyframe / real artwork occupying `70%+` of the `5:2` canvas, minimal film-poster typography placed cleanly in open negative space |
 
+### Rule 2.5: Inline Illustration Variety (`正文插图同步防撞风`)
+- **Do NOT stamp the cover's exact card layout onto every inline figure.** Vary visual composition across an article's illustrations by content role:
+  - **Real evidence / social posts / docs**: Clean authentic screenshots (zero fabrication, crisp minimal mat, no heavy template chrome).
+  - **Workflows & tutorials**: Stepwise horizontal strips or authentic product/device mockups.
+  - **Comparisons & trade-offs**: Stark architectural two-column splits or minimal comparison tables.
+  - **Benchmarks & math**: Clean editorial bar charts or worked-example diagrams.
+- Keep a coherent accent/typography family within one article while avoiding repetitive identical card boxes, and rotate the entire palette/archetype on the next article.
+
 ### Rule 3: `5:2` Anti-Slop Composition Gates (`防模板构图硬门槛`)
 - **Native `5:2` Canvas**: Master cover at `2500×1000` (`2000×800` WebP/PNG upload); keep focal visual and core headline cleanly readable at mobile feed width (`390px`).
 - **Concrete Topic Anchor Required**: Every cover must showcase a concrete visual element belonging uniquely to that article (real product/hardware frame, authentic photo/screenshot, conceptual illustration, or video still) — never floating text on an empty gradient.
@@ -126,6 +134,8 @@ Visually inspect `cover_5x2.png` with `read_file` to verify zero seam artifacts 
 5. Call `take_snapshot`, find the `"编辑媒体"` / `"Edit media"` modal's `"应用"` / `"Apply"` button `uid`, and `click` it.
 
 ### Step 4: One-Shot Rich HTML Paste + Deterministic Multi-Media (Images & MP4 Video) Injection
+
+> **Built-in Browser Fallback (Lexical Editor)**: When Chrome DevTools MCP is unavailable and you operate X Articles via the built-in browser subagent, read `[lexical-browser-fallback.md](./references/lexical-browser-fallback.md)` for the anti-hang guardrail and proven Markdown-shortcut insertion recipe.
 
 Read `[browser-snippets.md](./references/browser-snippets.md)` Snippets 2 & 3 and follow this exact sequence:
 
